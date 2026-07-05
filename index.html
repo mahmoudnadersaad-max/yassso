@@ -1,856 +1,650 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <title>⚡ الحبل السحري النيوني ⚡</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            -webkit-tap-highlight-color: transparent;
-            user-select: none;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>😂 يسووووو 😂</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 30%, #0f0c29, #1a0b2e 70%, #0a0015);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', 'Arial', system-ui, sans-serif;
+      padding: 16px;
+      overflow-x: hidden;
+      position: relative;
+      touch-action: manipulation;
+    }
+    .neon-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 20% 50%, rgba(0,255,255,0.08) 0%, transparent 30%),
+                  radial-gradient(circle at 80% 20%, rgba(255,0,200,0.08) 0%, transparent 30%),
+                  radial-gradient(circle at 40% 80%, rgba(255,255,0,0.06) 0%, transparent 40%);
+      animation: bgPulse 6s infinite alternate;
+    }
+    @keyframes bgPulse { 0% { opacity: .4; transform: scale(1); } 100% { opacity: 1; transform: scale(1.05); } }
+    .stars {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .star {
+      position: absolute;
+      background: #fff;
+      border-radius: 50%;
+      box-shadow: 0 0 12px #0ff, 0 0 24px #f0f;
+      animation: starGlow 2.4s infinite alternate;
+    }
+    @keyframes starGlow { 0% { opacity: .2; transform: scale(.8); } 100% { opacity: 1; transform: scale(1.3); } }
+    .app {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 600px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      padding: 10px 0 30px;
+    }
+    .lamp-section {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      touch-action: none;
+      cursor: grab;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .lamp-section:active { cursor: grabbing; }
+    .rope-wrap {
+      position: relative;
+      width: 10px;
+      height: 130px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: center;
+    }
+    .rope {
+      width: 8px;
+      height: 100%;
+      background: linear-gradient(180deg, #f0e68c, #b8860b);
+      border-radius: 10px;
+      box-shadow: 0 0 20px #ffd700, 0 0 40px #ffaa00;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-origin: top center;
+      position: relative;
+    }
+    .rope::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 18px;
+      height: 18px;
+      background: radial-gradient(circle at 30% 30%, #f5deb3, #daa520);
+      border-radius: 50%;
+      box-shadow: 0 0 30px #ffd700, 0 0 60px #ff8c00;
+    }
+    .rope.pulled { transform: scaleY(0.5); transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .lamp-body {
+      position: relative;
+      width: 130px;
+      height: 170px;
+      background: radial-gradient(circle at 30% 20%, #2a2a3a, #0d0d1a);
+      border-radius: 30px 30px 20px 20px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.8), inset 0 0 40px rgba(255,255,255,0.05);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.5s ease;
+      border: 1px solid rgba(255,215,0,0.15);
+    }
+    .lamp-body.active {
+      background: radial-gradient(circle at 30% 20%, #ffff88, #ffaa00 70%, #ff5500);
+      box-shadow: 0 0 80px #ffff00, 0 0 160px #ff8800, inset 0 0 50px #fff8b0;
+      border-color: #ffdd44;
+    }
+    .lamp-glow {
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(255,255,0,0.6) 0%, rgba(255,180,0,0.2) 40%, transparent 70%);
+      border-radius: 50%;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.6s;
+      filter: blur(10px);
+    }
+    .lamp-glow.active {
+      opacity: 1;
+      animation: glowPulse 1.2s infinite alternate;
+    }
+    @keyframes glowPulse {
+      0% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.7; }
+      100% { transform: translate(-50%, -50%) scale(1.3); opacity: 1; }
+    }
+    .smoke-container {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: visible;
+    }
+    .smoke-puff {
+      position: absolute;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,215,0,0.5), transparent 70%);
+      filter: blur(20px);
+      opacity: 0;
+      animation: smokeRise 1.8s ease-out forwards;
+    }
+    @keyframes smokeRise {
+      0% { opacity: 0.8; transform: translateY(0) scale(0.5); }
+      100% { opacity: 0; transform: translateY(-180px) scale(2.5) translateX(40px); }
+    }
+    .action-btn {
+      margin-top: 12px;
+      background: linear-gradient(145deg, #ff00cc, #3333ff);
+      border: none;
+      padding: 14px 36px;
+      border-radius: 60px;
+      font-size: 22px;
+      font-weight: 900;
+      color: #fff;
+      text-shadow: 0 0 20px #0ff, 0 0 40px #f0f;
+      box-shadow: 0 0 30px #ff00cc, 0 0 60px #0066ff, inset 0 0 20px rgba(255,255,255,0.3);
+      cursor: pointer;
+      transition: all 0.25s;
+      letter-spacing: 1px;
+      touch-action: manipulation;
+      width: 90%;
+      max-width: 320px;
+      animation: btnPulse 2s infinite;
+    }
+    .action-btn:active { transform: scale(0.92); box-shadow: 0 0 60px #ff44ff, 0 0 120px #00aaff; }
+    @keyframes btnPulse {
+      0% { box-shadow: 0 0 30px #ff00cc, 0 0 60px #0066ff; }
+      50% { box-shadow: 0 0 60px #ff66ff, 0 0 120px #3399ff; }
+      100% { box-shadow: 0 0 30px #ff00cc, 0 0 60px #0066ff; }
+    }
+    .card {
+      display: none;
+      width: 100%;
+      max-width: 500px;
+      background: rgba(10, 5, 30, 0.9);
+      backdrop-filter: blur(16px);
+      border-radius: 40px;
+      padding: 28px 20px;
+      border: 2px solid rgba(0, 255, 255, 0.5);
+      box-shadow: 0 0 70px #00ffff40, 0 0 140px #ff00ff30;
+      margin: 20px 0;
+      animation: cardPop 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      text-align: center;
+    }
+    .card.show { display: block; }
+    @keyframes cardPop {
+      0% { transform: scale(0.2) rotate(-10deg); opacity: 0; }
+      100% { transform: scale(1) rotate(0); opacity: 1; }
+    }
+    .card h2 {
+      font-size: 30px;
+      background: linear-gradient(90deg, #ffd700, #ff6ec7, #00ffff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 30px #f0f;
+      margin-bottom: 8px;
+    }
+    .card .emoji-big {
+      font-size: 60px;
+      display: block;
+      margin: 6px 0;
+      animation: floatEmoji 2.8s infinite alternate;
+    }
+    @keyframes floatEmoji {
+      0% { transform: translateY(0) rotate(-4deg); }
+      100% { transform: translateY(-12px) rotate(4deg); }
+    }
+    .card p {
+      color: #d0d0ff;
+      font-size: 18px;
+      line-height: 1.9;
+      background: rgba(0,255,255,0.04);
+      padding: 18px 12px;
+      border-radius: 30px;
+      border-right: 4px solid #0ff;
+      margin: 12px 0;
+      text-shadow: 0 0 12px #0ff;
+    }
+    .card .highlight { color: #ffdd44; font-weight: bold; text-shadow: 0 0 20px #ffaa00; }
+    .card .hearts-row {
+      font-size: 40px;
+      letter-spacing: 12px;
+      animation: heartWave 1.4s infinite alternate;
+    }
+    @keyframes heartWave {
+      0% { transform: scale(0.9); opacity: 0.7; }
+      100% { transform: scale(1.2); opacity: 1; }
+    }
+    .page2 {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      width: 100%;
+    }
+    .page2.show { display: flex; }
+    .floating-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      overflow: hidden;
+    }
+    .floating-heart {
+      position: absolute;
+      font-size: 40px;
+      animation: flyHeart 4s linear forwards;
+      opacity: 0;
+      filter: drop-shadow(0 0 20px #ff0080);
+    }
+    @keyframes flyHeart {
+      0% { opacity: 0; transform: translateY(100vh) scale(0.2) rotate(0deg); }
+      20% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(-20vh) scale(1.6) rotate(360deg); }
+    }
+    @media (max-width: 480px) {
+      .lamp-body { width: 110px; height: 140px; }
+      .rope-wrap { height: 100px; }
+      .action-btn { font-size: 18px; padding: 12px 20px; }
+      .card { padding: 18px 12px; }
+      .card p { font-size: 16px; }
+    }
+    .reset-area {
+      margin-top: 10px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .reset-btn {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid #0ff;
+      color: #0ff;
+      padding: 8px 22px;
+      border-radius: 40px;
+      font-size: 16px;
+      backdrop-filter: blur(4px);
+      cursor: pointer;
+      box-shadow: 0 0 20px #0ff3;
+      transition: 0.2s;
+      touch-action: manipulation;
+    }
+    .reset-btn:active { transform: scale(0.9); background: #0ff2; }
+    .hidden { display: none !important; }
 
-        body {
-            min-height: 100vh;
-            background: #060612;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-            padding: 10px;
-            margin: 0;
-            overflow-x: hidden;
-        }
-
-        /* ===== البطاقة الرئيسية ===== */
-        .card {
-            max-width: 500px;
-            width: 100%;
-            background: rgba(6, 6, 24, 0.92);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-radius: 80px 80px 56px 56px;
-            padding: 34px 22px 44px;
-            border: 2px solid #00ffffdd;
-            box-shadow: 0 0 80px #00ffff77, 0 0 160px #ff00ff88, 0 0 250px #00ffff44;
-            position: relative;
-            overflow: hidden;
-            transition: box-shadow 0.5s;
-        }
-
-        .card::before {
-            content: '';
-            position: absolute;
-            top: -70%;
-            left: -70%;
-            width: 300%;
-            height: 300%;
-            background: 
-                radial-gradient(circle at 20% 30%, #ff00ff55, transparent 50%),
-                radial-gradient(circle at 80% 70%, #00ffff55, transparent 50%),
-                radial-gradient(circle at 50% 50%, #ff880055, transparent 60%);
-            animation: neonGalaxy 14s infinite alternate ease-in-out;
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        @keyframes neonGalaxy {
-            0% { transform: scale(1) rotate(0deg) translate(0, 0); opacity: 0.6; }
-            50% { transform: scale(1.6) rotate(8deg) translate(5%, -5%); opacity: 1; }
-            100% { transform: scale(0.8) rotate(-6deg) translate(-5%, 5%); opacity: 0.7; }
-        }
-
-        .card::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(ellipse at 30% 50%, #ff00ff11, transparent 70%);
-            pointer-events: none;
-            z-index: 0;
-            animation: glowShift 8s infinite alternate;
-        }
-
-        @keyframes glowShift {
-            0% { opacity: 0.3; transform: scale(1); }
-            100% { opacity: 0.8; transform: scale(1.3); }
-        }
-
-        /* ===== قلوب خلفية ===== */
-        .floating-hearts {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 1;
-            overflow: hidden;
-        }
-        .floating-hearts i {
-            position: absolute;
-            font-size: 22px;
-            color: #ff66aa44;
-            animation: floatUp3D 18s infinite linear;
-            text-shadow: 0 0 20px #ff66aa33;
-        }
-        @keyframes floatUp3D {
-            0% { transform: translateY(100%) scale(0.3) rotate(0deg); opacity: 0.1; }
-            50% { opacity: 0.5; }
-            100% { transform: translateY(-200px) scale(1.8) rotate(360deg); opacity: 0; }
-        }
-
-        /* ===== المحتوى ===== */
-        .content {
-            position: relative;
-            z-index: 2;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 30px;
-            width: 100%;
-        }
-
-        /* ===== الحبل النيوني ===== */
-        .rope-section {
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .rope-container {
-            background: rgba(0, 255, 255, 0.04);
-            border-radius: 120px;
-            padding: 22px 30px 16px 30px;
-            border: 1px solid #00ffff77;
-            box-shadow: 0 0 60px #00ffff22, inset 0 0 50px #00ffff11;
-            width: 100%;
-            max-width: 360px;
-            transition: all 0.4s;
-            position: relative;
-        }
-
-        .rope-container::before {
-            content: '';
-            position: absolute;
-            top: -2px;
-            left: -2px;
-            right: -2px;
-            bottom: -2px;
-            border-radius: 122px;
-            background: linear-gradient(45deg, #ff00ff, #00ffff, #ff00ff, #00ffff);
-            background-size: 300% 300%;
-            z-index: -1;
-            animation: borderGlow 3s infinite linear;
-            opacity: 0.3;
-            filter: blur(4px);
-        }
-
-        @keyframes borderGlow {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
-        .rope-wrapper {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 4px;
-            cursor: pointer;
-            padding: 10px 0;
-            touch-action: manipulation;
-            position: relative;
-            transition: all 0.2s;
-        }
-
-        .rope-link {
-            font-size: 42px;
-            color: #88ddff;
-            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-            text-shadow: 0 0 20px #00ccff, 0 0 50px #0066ff, 0 0 80px #0044aa;
-            display: inline-block;
-            filter: drop-shadow(0 0 15px #00aaff88);
-            transform-origin: center;
-        }
-
-        .rope-link.gem {
-            font-size: 48px;
-            color: #ff88ff;
-            text-shadow: 0 0 30px #ff44ff, 0 0 80px #ff00aa, 0 0 120px #aa00ff;
-            filter: drop-shadow(0 0 30px #ff44ff88);
-        }
-
-        .rope-handle {
-            font-size: 50px;
-            color: #ffdd88;
-            text-shadow: 0 0 40px #ffaa44, 0 0 80px #ff8800, 0 0 150px #ff5500;
-            margin-left: 8px;
-            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-            display: inline-block;
-            filter: drop-shadow(0 0 30px #ffaa4488);
-            animation: handlePulse 2s infinite alternate;
-        }
-
-        @keyframes handlePulse {
-            0% { transform: scale(1) rotate(0deg); text-shadow: 0 0 40px #ffaa44, 0 0 80px #ff8800; }
-            100% { transform: scale(1.08) rotate(6deg); text-shadow: 0 0 60px #ffaa44, 0 0 120px #ff8800, 0 0 200px #ff4400; }
-        }
-
-        /* ===== حالة السحب ===== */
-        .rope-wrapper.pulling .rope-link {
-            animation: ropePullWave 0.6s ease;
-        }
-        .rope-wrapper.pulling .rope-link:nth-child(1) { animation-delay: 0s; }
-        .rope-wrapper.pulling .rope-link:nth-child(2) { animation-delay: 0.07s; }
-        .rope-wrapper.pulling .rope-link:nth-child(3) { animation-delay: 0.14s; }
-        .rope-wrapper.pulling .rope-link:nth-child(4) { animation-delay: 0.21s; }
-        .rope-wrapper.pulling .rope-link:nth-child(5) { animation-delay: 0.28s; }
-
-        @keyframes ropePullWave {
-            0% { transform: translateY(0) scale(1) rotate(0deg); }
-            30% { transform: translateY(-18px) scale(1.3) rotate(-12deg); color: #ff88ff; text-shadow: 0 0 60px #ff44ff, 0 0 120px #ff00aa; }
-            60% { transform: translateY(8px) scale(0.85) rotate(8deg); }
-            100% { transform: translateY(0) scale(1) rotate(0deg); }
-        }
-
-        .rope-wrapper.pulling .rope-link.gem {
-            animation: gemPull 0.6s ease;
-        }
-
-        @keyframes gemPull {
-            0% { transform: scale(1) rotate(0deg); }
-            50% { transform: scale(1.8) rotate(180deg) translateY(-20px); color: #ff66ff; text-shadow: 0 0 80px #ff44ff, 0 0 160px #ff00aa; }
-            100% { transform: scale(1) rotate(360deg); }
-        }
-
-        .rope-wrapper.pulling .rope-handle {
-            animation: handlePull 0.6s ease;
-        }
-
-        @keyframes handlePull {
-            0% { transform: translateX(0) scale(1) rotate(0deg); }
-            40% { transform: translateX(30px) scale(1.6) rotate(25deg); text-shadow: 0 0 80px #ffaa44, 0 0 160px #ff8800, 0 0 250px #ff4400; }
-            100% { transform: translateX(0) scale(1) rotate(0deg); }
-        }
-
-        /* ===== المصباح ===== */
-        .lamp-box {
-            margin-top: 4px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 18px;
-            background: rgba(8, 8, 40, 0.85);
-            padding: 14px 28px;
-            border-radius: 70px;
-            backdrop-filter: blur(8px);
-            border: 1px solid #ff44ff88;
-            box-shadow: 0 0 40px #ff00ff44, inset 0 0 30px #ff00ff22;
-            width: 100%;
-            max-width: 300px;
-            transition: all 0.5s;
-        }
-
-        .lamp-icon {
-            font-size: 52px;
-            color: #443322;
-            transition: all 0.6s ease;
-            filter: drop-shadow(0 0 8px #221100);
-        }
-
-        .lamp-icon.lit {
-            color: #ffff88;
-            filter: drop-shadow(0 0 50px #ffdd44) drop-shadow(0 0 100px #ff8800) drop-shadow(0 0 200px #ff4400) drop-shadow(0 0 300px #ff2200);
-            animation: lampNeon 0.7s infinite alternate;
-        }
-
-        @keyframes lampNeon {
-            0% { opacity: 0.9; transform: scale(1) rotate(-3deg); }
-            100% { opacity: 1; transform: scale(1.15) rotate(3deg); }
-        }
-
-        .lamp-status {
-            font-size: 19px;
-            font-weight: 700;
-            color: #aaccee;
-            text-shadow: 0 0 20px #00ddff, 0 0 50px #ff44ff;
-            background: #00000066;
-            padding: 8px 22px;
-            border-radius: 50px;
-            border: 1px solid #00ffff77;
-            letter-spacing: 1px;
-            transition: all 0.4s;
-        }
-
-        .lamp-status.on {
-            color: #ffffaa;
-            text-shadow: 0 0 40px #ffdd44, 0 0 80px #ff8800, 0 0 140px #ff4400;
-            border-color: #ffdd44aa;
-            background: #44220044;
-            box-shadow: 0 0 40px #ff880044;
-        }
-
-        /* ===== الزر الرئيسي - يظهر فقط بعد السحب ===== */
-        .btn-primary {
-            background: transparent;
-            border: 2px solid #ff66ff;
-            color: #f0f0ff;
-            padding: 18px 38px;
-            font-size: 28px;
-            font-weight: 800;
-            border-radius: 70px;
-            backdrop-filter: blur(4px);
-            background: rgba(20, 0, 40, 0.6);
-            box-shadow: 0 0 50px #ff44ff88, inset 0 0 30px #ff44ff55;
-            text-shadow: 0 0 25px #ff88ff, 0 0 60px #ff00ff;
-            cursor: pointer;
-            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-            width: 100%;
-            max-width: 320px;
-            font-family: inherit;
-            letter-spacing: 2px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 16px;
-            touch-action: manipulation;
-            position: relative;
-            overflow: hidden;
-            opacity: 0;
-            transform: scale(0.8) translateY(20px);
-            pointer-events: none;
-        }
-
-        .btn-primary.show {
-            opacity: 1;
-            transform: scale(1) translateY(0);
-            pointer-events: auto;
-        }
-
-        .btn-primary::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle, #ff44ff33, transparent 70%);
-            animation: btnShimmer 4s infinite linear;
-            opacity: 0;
-            transition: opacity 0.3s;
-        }
-
-        .btn-primary:hover::before,
-        .btn-primary:active::before {
-            opacity: 1;
-        }
-
-        @keyframes btnShimmer {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        .btn-primary:active {
-            transform: scale(0.92);
-            background: #ff44ff55;
-            box-shadow: 0 0 100px #ff44ffdd, inset 0 0 60px #ff88ff;
-        }
-
-        .btn-primary i {
-            font-size: 32px;
-            color: #ffb3ff;
-            filter: drop-shadow(0 0 20px #ff66ff);
-        }
-
-        /* أزرار الصفحات المختلفة */
-        .btn-secondary {
-            border-color: #88ff88;
-            box-shadow: 0 0 50px #00ff88bb, inset 0 0 30px #88ff8877;
-            text-shadow: 0 0 25px #88ff88, 0 0 60px #00ff88;
-            background: rgba(0, 40, 20, 0.5);
-        }
-        .btn-secondary i {
-            color: #aaffaa;
-            filter: drop-shadow(0 0 20px #88ff88);
-        }
-
-        .btn-tertiary {
-            border-color: #ffaa44;
-            box-shadow: 0 0 60px #ffaa44bb, inset 0 0 35px #ffaa4477;
-            text-shadow: 0 0 25px #ffaa44, 0 0 70px #ff8800;
-            background: rgba(40, 20, 0, 0.5);
-        }
-        .btn-tertiary i {
-            color: #ffbb66;
-            filter: drop-shadow(0 0 25px #ffaa44);
-        }
-
-        /* ===== الصفحات ===== */
-        .page-container {
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 30px;
-        }
-
-        .hidden-page {
-            display: none !important;
-        }
-
-        .visible-page {
-            display: flex !important;
-            flex-direction: column;
-            align-items: center;
-            gap: 30px;
-            width: 100%;
-            animation: pageFade 0.6s ease;
-        }
-
-        @keyframes pageFade {
-            0% { opacity: 0; transform: scale(0.95) translateY(20px); }
-            100% { opacity: 1; transform: scale(1) translateY(0); }
-        }
-
-        /* ===== الصفحة النهائية ===== */
-        .final-page .hearts-row {
-            font-size: 46px;
-            letter-spacing: 16px;
-            color: #ff66aa;
-            filter: drop-shadow(0 0 40px #ff3399) drop-shadow(0 0 100px #ff00aa);
-            animation: heartsFloat3D 2.5s infinite alternate ease-in-out;
-        }
-
-        @keyframes heartsFloat3D {
-            0% { transform: translateY(0) scale(1) rotate(-3deg); }
-            100% { transform: translateY(-18px) scale(1.12) rotate(3deg); }
-        }
-
-        .love-song-box {
-            background: #1a002add;
-            padding: 28px 20px;
-            border-radius: 100px 20px 100px 20px;
-            border: 2px solid #ff66ffbb;
-            box-shadow: 0 0 100px #ff44ff88, inset 0 0 50px #ff44ff33;
-            font-size: 34px;
-            font-weight: bold;
-            color: #ffffff;
-            text-shadow: 0 0 30px #ff66ff, 0 0 80px #ff00ff, 0 0 150px #aa00ff;
-            width: 100%;
-            backdrop-filter: blur(10px);
-            text-align: center;
-            line-height: 1.8;
-            animation: songGlow 2s infinite alternate;
-        }
-
-        @keyframes songGlow {
-            0% { box-shadow: 0 0 60px #ff44ff66, inset 0 0 30px #ff44ff33; }
-            100% { box-shadow: 0 0 120px #ff44ffaa, inset 0 0 60px #ff44ff66; }
-        }
-
-        .love-song-box i {
-            margin: 0 14px;
-            color: #ff88dd;
-            filter: drop-shadow(0 0 30px #ff66aa);
-        }
-
-        .emoji-big {
-            font-size: 80px;
-            filter: drop-shadow(0 0 50px #ffdd44);
-            animation: emoji3D 1.8s infinite alternate;
-        }
-
-        @keyframes emoji3D {
-            0% { transform: scale(0.9) rotate(-6deg) translateY(0); }
-            100% { transform: scale(1.3) rotate(6deg) translateY(-12px); }
-        }
-
-        /* ===== فلاش نيون ===== */
-        .neon-flash {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 999;
-            background: radial-gradient(circle at center, #ffffff44, #ff88ff55, #00ffff33);
-            opacity: 0;
-            transition: opacity 0.06s;
-        }
-        .neon-flash.active {
-            opacity: 1;
-            transition: opacity 0s;
-        }
-
-        /* ===== جسيمات نيون ===== */
-        .neon-particles {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 998;
-            overflow: hidden;
-        }
-
-        .particle {
-            position: absolute;
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: #ff88ff;
-            box-shadow: 0 0 20px #ff44ff, 0 0 60px #ff00aa;
-            animation: particleFly 3s infinite linear;
-            opacity: 0;
-        }
-
-        @keyframes particleFly {
-            0% { transform: translate(0, 0) scale(0); opacity: 0; }
-            20% { opacity: 1; }
-            100% { transform: translate(var(--tx), var(--ty)) scale(1.5); opacity: 0; }
-        }
-
-        /* ===== مؤشر السحب ===== */
-        .pulling-indicator {
-            font-size: 14px;
-            color: #88ddff;
-            text-shadow: 0 0 20px #00ddff;
-            opacity: 0;
-            transition: opacity 0.3s;
-            margin-top: -6px;
-        }
-        .pulling-indicator.active {
-            opacity: 1;
-        }
-
-        /* ===== تحسينات ===== */
-        @media (max-width: 420px) {
-            .card { padding: 22px 14px 32px; border-radius: 60px; }
-            .btn-primary { font-size: 20px; padding: 14px 20px; }
-            .rope-link { font-size: 30px; }
-            .rope-link.gem { font-size: 36px; }
-            .rope-handle { font-size: 38px; }
-            .lamp-icon { font-size: 40px; }
-            .love-song-box { font-size: 26px; padding: 20px 14px; }
-            .hearts-row { font-size: 34px; }
-            .emoji-big { font-size: 56px; }
-        }
-    </style>
+    /* تأثير الضحك المنبثق */
+    .laugh-popup {
+      position: fixed;
+      font-size: 60px;
+      font-weight: 900;
+      color: #ffdd44;
+      text-shadow: 0 0 30px #ff8800, 0 0 60px #ff00aa;
+      z-index: 9999;
+      pointer-events: none;
+      animation: laughFloat 2s ease-out forwards;
+    }
+    @keyframes laughFloat {
+      0% { opacity: 0; transform: translateY(0) scale(0.3) rotate(-20deg); }
+      20% { opacity: 1; transform: translateY(-30px) scale(1.2) rotate(5deg); }
+      60% { opacity: 1; transform: translateY(-120px) scale(1) rotate(-5deg); }
+      100% { opacity: 0; transform: translateY(-250px) scale(0.7) rotate(10deg); }
+    }
+  </style>
 </head>
 <body>
+  <div class="neon-bg"></div>
+  <div class="stars" id="starfield"></div>
+  <div class="floating-hearts" id="floatHearts"></div>
 
-    <!-- فلاش نيون -->
-    <div class="neon-flash" id="neonFlash"></div>
+  <!-- مشغل الصوت المخفي -->
+  <audio id="backgroundMusic" loop preload="auto" style="display:none;">
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
 
-    <!-- جسيمات نيون -->
-    <div class="neon-particles" id="neonParticles"></div>
-
-    <div class="card" id="mainCard">
-        <!-- قلوب خلفية -->
-        <div class="floating-hearts" id="floatingHearts"></div>
-
-        <div class="content" id="appContent">
-
-            <!-- ===== الصفحة 0 ===== -->
-            <div id="page0" class="page-container visible-page">
-                <div class="rope-section">
-                    <div class="rope-container">
-                        <div class="rope-wrapper" id="ropeWrapper">
-                            <span class="rope-link"><i class="fas fa-link"></i></span>
-                            <span class="rope-link"><i class="fas fa-link"></i></span>
-                            <span class="rope-link gem"><i class="fas fa-gem"></i></span>
-                            <span class="rope-link"><i class="fas fa-link"></i></span>
-                            <span class="rope-link"><i class="fas fa-link"></i></span>
-                            <span class="rope-handle"><i class="fas fa-hand-peace"></i></span>
-                        </div>
-                    </div>
-                    <div class="pulling-indicator" id="pullIndicator">⚡ جاري السحب ⚡</div>
-
-                    <div class="lamp-box">
-                        <span class="lamp-icon" id="lampIcon"><i class="fas fa-lightbulb"></i></span>
-                        <span class="lamp-status" id="lampStatus">⏸ اسحب الحبل</span>
-                    </div>
-                </div>
-
-                <!-- الزر يظهر فقط بعد السحب -->
-                <button class="btn-primary" id="btnPage0">
-                    <i class="fas fa-hand-pointer"></i> اضغطي يابت
-                </button>
-                <div style="font-size: 34px; filter: drop-shadow(0 0 50px #ff88ff); opacity: 0.3;">✨🌟✨</div>
-            </div>
-
-            <!-- ===== الصفحة 1 ===== -->
-            <div id="page1" class="page-container hidden-page">
-                <div style="background: #0f002add; padding: 24px 20px; border-radius: 80px; border: 2px solid #88ff88bb; box-shadow: 0 0 80px #88ff8877; width: 100%; text-align: center;">
-                    <span style="font-size: 48px; color: #ccffcc; text-shadow: 0 0 50px #88ff88;">🌟</span>
-                    <span style="font-size: 42px; margin: 0 16px;">😄</span>
-                    <span style="font-size: 48px; color: #ccffcc; text-shadow: 0 0 50px #88ff88;">🌟</span>
-                </div>
-                <button class="btn-primary btn-secondary show" id="btnPage1">
-                    <i class="fas fa-laugh-squint"></i> يابت اضغطي
-                </button>
-                <div style="font-size: 60px; filter: drop-shadow(0 0 60px #aaffaa);">😂</div>
-            </div>
-
-            <!-- ===== الصفحة 2 ===== -->
-            <div id="page2" class="page-container hidden-page">
-                <div style="display: flex; gap: 28px; flex-wrap: wrap; justify-content: center;">
-                    <span style="font-size: 56px; filter: drop-shadow(0 0 50px #ffaa44);">😆</span>
-                    <span style="font-size: 56px; filter: drop-shadow(0 0 50px #ffaa44);">🤣</span>
-                    <span style="font-size: 56px; filter: drop-shadow(0 0 50px #ffaa44);">😝</span>
-                </div>
-                <button class="btn-primary btn-tertiary show" id="btnPage2">
-                    <i class="fas fa-smile-wink"></i> اضغطي اجمد هانت
-                </button>
-                <div style="font-size: 56px; filter: drop-shadow(0 0 60px #ffaa44);">😎✨</div>
-            </div>
-
-            <!-- ===== الصفحة النهائية (3) ===== -->
-            <div id="page3" class="page-container hidden-page final-page">
-                <div class="hearts-row">
-                    <i class="fas fa-heart"></i><i class="fas fa-heart"></i><i class="fas fa-heart"></i>
-                    <i class="fas fa-heart"></i><i class="fas fa-heart"></i><i class="fas fa-heart"></i>
-                </div>
-                <div class="love-song-box">
-                    <i class="fas fa-music"></i> بحبك <i class="fas fa-music"></i><br />
-                    <span style="font-size: 36px; display: inline-block; margin-top: 8px;">🎶 💖 🎶</span>
-                </div>
-                <div style="display: flex; gap: 26px; flex-wrap: wrap; justify-content: center; font-size: 56px; filter: drop-shadow(0 0 60px #ff66aa);">
-                    <i class="fas fa-heart" style="color: #ff4499;"></i>
-                    <i class="fas fa-heart" style="color: #ff66bb;"></i>
-                    <i class="fas fa-heart" style="color: #ff88dd;"></i>
-                    <i class="fas fa-heart" style="color: #ff44aa;"></i>
-                    <i class="fas fa-heart" style="color: #ff66cc;"></i>
-                </div>
-                <div style="font-size: 72px; letter-spacing: 28px; filter: drop-shadow(0 0 80px #ff66aa);">
-                    💕💗💖
-                </div>
-                <div class="emoji-big">🥰</div>
-            </div>
-        </div>
+  <div class="app" id="app">
+    <div class="lamp-section" id="lampSection">
+      <div class="rope-wrap"><div class="rope" id="rope"></div></div>
+      <div class="lamp-body" id="lampBody">
+        <div class="lamp-glow" id="lampGlow"></div>
+        <div class="smoke-container" id="smokeContainer"></div>
+      </div>
     </div>
 
-    <script>
-        (function() {
-            'use strict';
+    <!-- الأزرار المتسلسلة -->
+    <button class="action-btn hidden" id="btnYabet">😂 اضغطي يابت 😂</button>
+    <button class="action-btn hidden" id="btnAgmad">🔥 اجمدي ياما 😂</button>
+    <button class="action-btn hidden" id="btnYabet2">😹 يابت بقولك دوسي 😂</button>
+    <button class="action-btn hidden" id="btnAgmad2">💥 اجمد 😂</button>
+    <button class="action-btn hidden" id="btnFinal">✨ اجمدي هانت اهووو يا يسوووووو 😂</button>
 
-            // === عناصر ===
-            const page0 = document.getElementById('page0');
-            const page1 = document.getElementById('page1');
-            const page2 = document.getElementById('page2');
-            const page3 = document.getElementById('page3');
+    <!-- البطاقة الرئيسية -->
+    <div class="card" id="mainCard">
+      <span class="emoji-big">🌹</span>
+      <h2>يا يسوووو ❤️</h2>
+      <p>
+        <span class="highlight">من يوم ما عرفتك وانا بحس انك ملاك والله</span><br>
+        حد كده كتكوت مكس بين العسل و القمر والجمال 🌟<br>
+        اطيب واحن واجدع حد عرفتها 💖<br>
+        أحله مهندسه راتها عيني ❤️
+      </p>
+      <div class="hearts-row">💕 💖 💗 💞 💓</div>
+    </div>
 
-            const ropeWrapper = document.getElementById('ropeWrapper');
-            const lampIcon = document.getElementById('lampIcon');
-            const lampStatus = document.getElementById('lampStatus');
-            const pullIndicator = document.getElementById('pullIndicator');
+    <!-- صفحة نهائية -->
+    <div class="page2" id="page2">
+      <div class="card show" style="box-shadow: 0 0 100px #ff44ff, 0 0 200px #00ffff;">
+        <span class="emoji-big" style="animation: floatEmoji 1.2s infinite alternate;">😹</span>
+        <h2 style="background: linear-gradient(90deg,#ff66aa,#ffdd44,#66ffaa); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">أجمد هانت 😹</h2>
+        <p style="font-size:22px; border-color:#ff66aa; background: rgba(255,100,200,0.08);">
+          😹😹😹 يا عيني عليكي يا يسووو 😹😹😹<br>
+          <span style="color:#ffaa44; font-size:28px;">💛💛💛</span>
+        </p>
+        <div style="margin-top:12px; color:#0ff; font-size:18px; text-shadow:0 0 30px #0ff;">✨ خدي قلبي مش عاوزه ✨</div>
+      </div>
+    </div>
 
-            // الزر الرئيسي في الصفحة 0
-            const btnPage0 = document.getElementById('btnPage0');
-            const btnPage1 = document.getElementById('btnPage1');
-            const btnPage2 = document.getElementById('btnPage2');
+    <div class="reset-area">
+      <button class="reset-btn" id="resetBtn">🔄 إعادة التشغيل</button>
+      <button class="reset-btn" id="musicBtn" style="border-color:#ff44aa; color:#ff44aa; box-shadow:0 0 20px #ff44aa;">🎵 أغنية</button>
+    </div>
+  </div>
 
-            const neonFlash = document.getElementById('neonFlash');
+  <script>
+    (function() {
+      "use strict";
+      const rope = document.getElementById('rope');
+      const lampBody = document.getElementById('lampBody');
+      const lampGlow = document.getElementById('lampGlow');
+      const smokeContainer = document.getElementById('smokeContainer');
+      const btnYabet = document.getElementById('btnYabet');
+      const btnAgmad = document.getElementById('btnAgmad');
+      const btnYabet2 = document.getElementById('btnYabet2');
+      const btnAgmad2 = document.getElementById('btnAgmad2');
+      const btnFinal = document.getElementById('btnFinal');
+      const mainCard = document.getElementById('mainCard');
+      const page2 = document.getElementById('page2');
+      const resetBtn = document.getElementById('resetBtn');
+      const musicBtn = document.getElementById('musicBtn');
+      const floatHearts = document.getElementById('floatHearts');
+      const lampSection = document.getElementById('lampSection');
+      const audio = document.getElementById('backgroundMusic');
 
-            let lampOn = false;
-            let isPulling = false;
-            let ropePulled = false; // هل تم سحب الحبل؟
+      let isLampOn = false;
+      let step = 0;
+      let musicPlaying = false;
+      let melodyInterval = null;
 
-            // === جسيمات نيون ===
-            function createParticles() {
-                const container = document.getElementById('neonParticles');
-                if (!container) return;
-                const colors = ['#ff88ff', '#88ffff', '#ffaa44', '#ff66aa', '#88ff88'];
-                for (let i = 0; i < 25; i++) {
-                    const p = document.createElement('div');
-                    p.className = 'particle';
-                    const size = 4 + Math.random() * 8;
-                    p.style.width = size + 'px';
-                    p.style.height = size + 'px';
-                    p.style.background = colors[Math.floor(Math.random() * colors.length)];
-                    p.style.boxShadow = `0 0 ${size * 4}px ${p.style.background}, 0 0 ${size * 8}px ${p.style.background}`;
-                    p.style.left = Math.random() * 100 + '%';
-                    p.style.top = Math.random() * 100 + '%';
-                    p.style.setProperty('--tx', (Math.random() - 0.5) * 400 + 'px');
-                    p.style.setProperty('--ty', (Math.random() - 0.5) * 400 + 'px');
-                    p.style.animationDuration = (2 + Math.random() * 4) + 's';
-                    p.style.animationDelay = (Math.random() * 5) + 's';
-                    container.appendChild(p);
-                }
+      // === دالة إظهار ضحكة طائرة ===
+      function showLaugh(emoji = '😂') {
+        const el = document.createElement('div');
+        el.className = 'laugh-popup';
+        el.textContent = emoji;
+        el.style.left = (20 + Math.random() * 60) + '%';
+        el.style.top = (20 + Math.random() * 40) + '%';
+        el.style.fontSize = (50 + Math.random() * 40) + 'px';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 2200);
+      }
+
+      // === دالة إظهار عدة ضحكات ===
+      function showLaughs(count = 6, emoji = '😂') {
+        for (let i = 0; i < count; i++) {
+          setTimeout(() => showLaugh(emoji), i * 150);
+        }
+      }
+
+      function createStars() {
+        const container = document.getElementById('starfield');
+        container.innerHTML = '';
+        for (let i = 0; i < 45; i++) {
+          const star = document.createElement('div');
+          star.className = 'star';
+          const size = 2 + Math.random() * 5;
+          star.style.width = size + 'px';
+          star.style.height = size + 'px';
+          star.style.left = Math.random() * 100 + '%';
+          star.style.top = Math.random() * 100 + '%';
+          star.style.animationDelay = Math.random() * 3 + 's';
+          star.style.boxShadow = `0 0 ${size*2}px #0ff, 0 0 ${size*4}px #f0f`;
+          container.appendChild(star);
+        }
+      }
+      createStars();
+
+      function launchHearts(count = 18) {
+        const emojis = ['❤️','💕','💖','💗','💝','💞','💓','🧡','💛','💚','💙','💜'];
+        for (let i = 0; i < count; i++) {
+          setTimeout(() => {
+            const el = document.createElement('div');
+            el.className = 'floating-heart';
+            el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            el.style.left = (Math.random() * 90 + 5) + '%';
+            el.style.fontSize = (24 + Math.random() * 42) + 'px';
+            el.style.animationDuration = (3 + Math.random() * 3) + 's';
+            el.style.filter = `drop-shadow(0 0 ${20+Math.random()*30}px #ff0080)`;
+            floatHearts.appendChild(el);
+            setTimeout(() => el.remove(), 4500);
+          }, i * 140);
+        }
+      }
+
+      function emitSmoke(count = 10) {
+        for (let i = 0; i < count; i++) {
+          setTimeout(() => {
+            const puff = document.createElement('div');
+            puff.className = 'smoke-puff';
+            puff.style.left = (20 + Math.random() * 60) + '%';
+            puff.style.top = (30 + Math.random() * 30) + '%';
+            puff.style.width = (40 + Math.random() * 60) + 'px';
+            puff.style.height = puff.style.width;
+            puff.style.background = `radial-gradient(circle, rgba(255,200,50,${0.3+Math.random()*0.4}), transparent 70%)`;
+            puff.style.filter = `blur(${12+Math.random()*18}px)`;
+            smokeContainer.appendChild(puff);
+            setTimeout(() => puff.remove(), 2200);
+          }, i * 100);
+        }
+      }
+
+      function turnOnLamp() {
+        if (isLampOn) return;
+        isLampOn = true;
+        rope.classList.add('pulled');
+        lampBody.classList.add('active');
+        lampGlow.classList.add('active');
+        emitSmoke(14);
+        
+        // تشغيل الأغنية من الملف فور إضاءة المصباح
+        if (!musicPlaying) {
+          musicPlaying = true;
+          musicBtn.textContent = '🎵 إيقاف';
+          audio.play().catch(() => {
+            // إذا فشل التشغيل، نحاول مرة أخرى بعد تفاعل المستخدم
+            document.addEventListener('click', function playOnClick() {
+              audio.play().catch(() => {});
+              document.removeEventListener('click', playOnClick);
+            }, { once: true });
+          });
+        }
+        
+        launchHearts(12);
+        setTimeout(() => {
+          mainCard.classList.add('show');
+          btnYabet.classList.remove('hidden');
+          step = 1;
+          showLaughs(5, '😂');
+        }, 1000);
+      }
+
+      function fullReset() {
+        // إيقاف الأغنية
+        audio.pause();
+        audio.currentTime = 0;
+        musicPlaying = false;
+        musicBtn.textContent = '🎵 أغنية';
+        
+        isLampOn = false;
+        step = 0;
+        rope.classList.remove('pulled');
+        lampBody.classList.remove('active');
+        lampGlow.classList.remove('active');
+        mainCard.classList.remove('show');
+        page2.classList.remove('show');
+        page2.style.display = 'none';
+        smokeContainer.innerHTML = '';
+        floatHearts.innerHTML = '';
+        document.querySelectorAll('.laugh-popup').forEach(el => el.remove());
+        [btnYabet, btnAgmad, btnYabet2, btnAgmad2, btnFinal].forEach(b => b.classList.add('hidden'));
+        createStars();
+      }
+
+      function nextStep(showBtn, hideBtn, laughEmoji = '😂') {
+        if (hideBtn) hideBtn.classList.add('hidden');
+        if (showBtn) showBtn.classList.remove('hidden');
+        showLaughs(8, laughEmoji);
+        launchHearts(6);
+      }
+
+      // === أحداث الأزرار مع ضحك ===
+      btnYabet.addEventListener('click', function(e) {
+        e.stopPropagation();
+        if (step === 1) {
+          nextStep(btnAgmad, btnYabet, '😂');
+          step = 2;
+        }
+      });
+
+      btnAgmad.addEventListener('click', function(e) {
+        e.stopPropagation();
+        if (step === 2) {
+          nextStep(btnYabet2, btnAgmad, '😹');
+          step = 3;
+        }
+      });
+
+      btnYabet2.addEventListener('click', function(e) {
+        e.stopPropagation();
+        if (step === 3) {
+          nextStep(btnAgmad2, btnYabet2, '😂');
+          step = 4;
+        }
+      });
+
+      btnAgmad2.addEventListener('click', function(e) {
+        e.stopPropagation();
+        if (step === 4) {
+          nextStep(btnFinal, btnAgmad2, '😹');
+          step = 5;
+        }
+      });
+
+      btnFinal.addEventListener('click', function(e) {
+        e.stopPropagation();
+        if (step === 5) {
+          // المرحلة النهائية: بحبك + قلوب + ضحك
+          showLaughs(12, '😂');
+          launchHearts(40);
+          setTimeout(() => {
+            page2.style.display = 'flex';
+            setTimeout(() => page2.classList.add('show'), 80);
+            launchHearts(30);
+            
+            // إضافة بحبك وقلوب
+            const card = page2.querySelector('.card');
+            if (card) {
+              const oldLove = card.querySelector('.love-final');
+              if (oldLove) oldLove.remove();
+              const loveDiv = document.createElement('div');
+              loveDiv.className = 'love-final';
+              loveDiv.style.cssText = 'font-size:38px; margin:12px 0; text-shadow: 0 0 50px #ff44aa; animation: floatEmoji 1s infinite alternate; color: #ff66aa;';
+              loveDiv.textContent = '💖  بحبك يا يسوووووو 💖';
+              card.appendChild(loveDiv);
+              const heartsRow = document.createElement('div');
+              heartsRow.style.cssText = 'font-size:55px; letter-spacing:18px; animation: heartWave 0.8s infinite alternate;';
+              heartsRow.textContent = '❤️🧡💛💚💙💜💖💗💓💞';
+              card.appendChild(heartsRow);
+              const msg = document.createElement('p');
+              msg.style.cssText = 'color:#ffdd88; font-size:26px; border-color:#ff88aa; background:rgba(255,100,150,0.15);';
+              msg.innerHTML = '💌 يا يسووووو، انت اجمد حد في حياتي والله 💌';
+              card.appendChild(msg);
+              btnFinal.classList.add('hidden');
             }
-            createParticles();
+          }, 300);
+        }
+      });
 
-            // === فلاش نيون ===
-            function flashNeon(intensity = 1) {
-                neonFlash.style.opacity = 0.6 * intensity;
-                neonFlash.classList.add('active');
-                setTimeout(() => {
-                    neonFlash.classList.remove('active');
-                    neonFlash.style.opacity = 0;
-                }, 150);
-            }
+      // === سحب الحبل ===
+      let dragStartY = 0, isDragging = false;
+      lampSection.addEventListener('mousedown', (e) => {
+        if (isLampOn) return;
+        isDragging = true;
+        dragStartY = e.clientY;
+        lampSection.style.cursor = 'grabbing';
+      });
+      document.addEventListener('mousemove', (e) => {
+        if (!isDragging || isLampOn) return;
+        if (e.clientY - dragStartY > 50) { turnOnLamp(); isDragging = false; lampSection.style.cursor = 'grab'; }
+      });
+      document.addEventListener('mouseup', () => { if (isDragging) { isDragging = false; lampSection.style.cursor = 'grab'; } });
 
-            // === تشغيل/إطفاء المصباح ===
-            function toggleLamp() {
-                lampOn = !lampOn;
-                if (lampOn) {
-                    lampIcon.classList.add('lit');
-                    lampStatus.innerText = '💡 مشتعل !';
-                    lampStatus.classList.add('on');
-                    flashNeon(1.2);
-                } else {
-                    lampIcon.classList.remove('lit');
-                    lampStatus.innerText = '⏸ اسحب الحبل';
-                    lampStatus.classList.remove('on');
-                }
-            }
+      let touchStartY = 0;
+      lampSection.addEventListener('touchstart', (e) => { if (isLampOn) return; touchStartY = e.touches[0].clientY; }, { passive: true });
+      lampSection.addEventListener('touchmove', (e) => {
+        if (isLampOn || touchStartY === 0) return;
+        if (e.touches[0].clientY - touchStartY > 50) { turnOnLamp(); touchStartY = 0; }
+      }, { passive: true });
 
-            // === إظهار الزر ===
-            function showButton() {
-                btnPage0.classList.add('show');
-                // تأثير نيون إضافي
-                flashNeon(0.8);
-            }
+      // === أزرار التحكم ===
+      resetBtn.addEventListener('click', fullReset);
+      
+      musicBtn.addEventListener('click', function() {
+        if (musicPlaying) {
+          audio.pause();
+          musicPlaying = false;
+          musicBtn.textContent = '🎵 أغنية';
+        } else {
+          musicPlaying = true;
+          musicBtn.textContent = '🎵 إيقاف';
+          audio.play().catch(() => {});
+        }
+      });
 
-            // === سحب الحبل ===
-            function pullRope() {
-                if (isPulling) return;
-                isPulling = true;
+      lampBody.addEventListener('click', function(e) { e.stopPropagation(); if (!isLampOn) turnOnLamp(); });
 
-                ropeWrapper.classList.add('pulling');
-                pullIndicator.classList.add('active');
+      // قلوب دورية
+      setInterval(() => { if (isLampOn || step > 0) launchHearts(4); }, 4000);
 
-                // تشغيل المصباح
-                setTimeout(() => {
-                    toggleLamp();
-                }, 100);
-
-                // فلاش إضافي
-                setTimeout(() => flashNeon(0.8), 200);
-
-                // بعد السحب، نظهر الزر (إذا لم يظهر من قبل)
-                if (!ropePulled) {
-                    ropePulled = true;
-                    setTimeout(() => {
-                        showButton();
-                    }, 500);
-                }
-
-                // إرجاع الحبل
-                setTimeout(() => {
-                    ropeWrapper.classList.remove('pulling');
-                    pullIndicator.classList.remove('active');
-                    isPulling = false;
-                }, 700);
-            }
-
-            // === عرض الصفحات ===
-            function showPage(pageId) {
-                [page0, page1, page2, page3].forEach(p => {
-                    p.classList.remove('visible-page');
-                    p.classList.add('hidden-page');
-                });
-                const target = document.getElementById(pageId);
-                if (target) {
-                    target.classList.remove('hidden-page');
-                    target.classList.add('visible-page');
-                }
-                // إطفاء المصباح وإعادة تعيين حالة الزر
-                lampOn = false;
-                lampIcon.classList.remove('lit');
-                lampStatus.innerText = '⏸ اسحب الحبل';
-                lampStatus.classList.remove('on');
-                ropeWrapper.classList.remove('pulling');
-                pullIndicator.classList.remove('active');
-                isPulling = false;
-                
-                // إذا رجعنا للصفحة 0، نخفي الزر ونعيد تعيين المتغير
-                if (pageId === 'page0') {
-                    ropePulled = false;
-                    btnPage0.classList.remove('show');
-                }
-            }
-
-            // === ربط الأحداث ===
-            ropeWrapper.addEventListener('click', function(e) {
-                e.preventDefault();
-                pullRope();
-            });
-
-            ropeWrapper.addEventListener('touchstart', function(e) {
-                e.preventDefault();
-                pullRope();
-            }, { passive: false });
-
-            // === أزرار التنقل ===
-            btnPage0.addEventListener('click', function(e) {
-                e.preventDefault();
-                // نتأكد أن المصباح مضيء
-                if (!lampOn) {
-                    lampOn = true;
-                    lampIcon.classList.add('lit');
-                    lampStatus.innerText = '💡 مشتعل !';
-                    lampStatus.classList.add('on');
-                    flashNeon(1);
-                }
-                showPage('page1');
-            });
-
-            btnPage1.addEventListener('click', function(e) {
-                e.preventDefault();
-                showPage('page2');
-                flashNeon(0.6);
-            });
-
-            btnPage2.addEventListener('click', function(e) {
-                e.preventDefault();
-                showPage('page3');
-                // احتفال نيوني
-                setTimeout(() => flashNeon(1.5), 200);
-                setTimeout(() => flashNeon(1.2), 500);
-                setTimeout(() => flashNeon(1.8), 800);
-            });
-
-            // === قلوب خلفية ===
-            function createHearts() {
-                const container = document.getElementById('floatingHearts');
-                if (!container) return;
-                const icons = ['fa-heart', 'fa-heart', 'fa-heart', 'fa-heart'];
-                for (let i = 0; i < 28; i++) {
-                    const heart = document.createElement('i');
-                    heart.className = `fas ${icons[i % icons.length]}`;
-                    heart.style.left = Math.random() * 100 + '%';
-                    heart.style.top = Math.random() * 100 + '%';
-                    heart.style.fontSize = (12 + Math.random() * 30) + 'px';
-                    heart.style.animationDuration = (12 + Math.random() * 20) + 's';
-                    heart.style.animationDelay = (Math.random() * 16) + 's';
-                    heart.style.opacity = 0.08 + Math.random() * 0.25;
-                    container.appendChild(heart);
-                }
-            }
-            createHearts();
-
-            // === بداية ===
-            showPage('page0');
-
-            // منع النقر المزدوج
-            document.querySelectorAll('.btn-primary, .rope-wrapper').forEach(el => {
-                el.addEventListener('contextmenu', e => e.preventDefault());
-            });
-
-            console.log('⚡ الحبل السحري - الزر يظهر فقط بعد السحب ⚡');
-        })();
-    </script>
+      console.log('✨ صفحة يسوووو مع ضحك وأغنية جاهزة ✨');
+      console.log('📁 ضع ملف music.mp3 في نفس المجلد');
+    })();
+  </script>
 </body>
 </html>
