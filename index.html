@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>⚡ الحبل السحري النيوني ⚡</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #060612;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            padding: 10px;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        /* ===== البطاقة الرئيسية ===== */
+        .card {
+            max-width: 500px;
+            width: 100%;
+            background: rgba(6, 6, 24, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 80px 80px 56px 56px;
+            padding: 34px 22px 44px;
+            border: 2px solid #00ffffdd;
+            box-shadow: 0 0 80px #00ffff77, 0 0 160px #ff00ff88, 0 0 250px #00ffff44;
+            position: relative;
+            overflow: hidden;
+            transition: box-shadow 0.5s;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -70%;
+            left: -70%;
+            width: 300%;
+            height: 300%;
+            background: 
+                radial-gradient(circle at 20% 30%, #ff00ff55, transparent 50%),
+                radial-gradient(circle at 80% 70%, #00ffff55, transparent 50%),
+                radial-gradient(circle at 50% 50%, #ff880055, transparent 60%);
+            animation: neonGalaxy 14s infinite alternate ease-in-out;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes neonGalaxy {
+            0% { transform: scale(1) rotate(0deg) translate(0, 0); opacity: 0.6; }
+            50% { transform: scale(1.6) rotate(8deg) translate(5%, -5%); opacity: 1; }
+            100% { transform: scale(0.8) rotate(-6deg) translate(-5%, 5%); opacity: 0.7; }
+        }
+
+        .card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at 30% 50%, #ff00ff11, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+            animation: glowShift 8s infinite alternate;
+        }
+
+        @keyframes glowShift {
+            0% { opacity: 0.3; transform: scale(1); }
+            100% { opacity: 0.8; transform: scale(1.3); }
+        }
+
+        /* ===== قلوب خلفية ===== */
+        .floating-hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+        .floating-hearts i {
+            position: absolute;
+            font-size: 22px;
+            color: #ff66aa44;
+            animation: floatUp3D 18s infinite linear;
+            text-shadow: 0 0 20px #ff66aa33;
+        }
+        @keyframes floatUp3D {
+            0% { transform: translateY(100%) scale(0.3) rotate(0deg); opacity: 0.1; }
+            50% { opacity: 0.5; }
+            100% { transform: translateY(-200px) scale(1.8) rotate(360deg); opacity: 0; }
+        }
+
+        /* ===== المحتوى ===== */
+        .content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+            width: 100%;
+        }
+
+        /* ===== الحبل النيوني ===== */
+        .rope-section {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .rope-container {
+            background: rgba(0, 255, 255, 0.04);
+            border-radius: 120px;
+            padding: 22px 30px 16px 30px;
+            border: 1px solid #00ffff77;
+            box-shadow: 0 0 60px #00ffff22, inset 0 0 50px #00ffff11;
+            width: 100%;
+            max-width: 360px;
+            transition: all 0.4s;
+            position: relative;
+        }
+
+        .rope-container::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            border-radius: 122px;
+            background: linear-gradient(45deg, #ff00ff, #00ffff, #ff00ff, #00ffff);
+            background-size: 300% 300%;
+            z-index: -1;
+            animation: borderGlow 3s infinite linear;
+            opacity: 0.3;
+            filter: blur(4px);
+        }
+
+        @keyframes borderGlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .rope-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            padding: 10px 0;
+            touch-action: manipulation;
+            position: relative;
+            transition: all 0.2s;
+        }
+
+        .rope-link {
+            font-size: 42px;
+            color: #88ddff;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            text-shadow: 0 0 20px #00ccff, 0 0 50px #0066ff, 0 0 80px #0044aa;
+            display: inline-block;
+            filter: drop-shadow(0 0 15px #00aaff88);
+            transform-origin: center;
+        }
+
+        .rope-link.gem {
+            font-size: 48px;
+            color: #ff88ff;
+            text-shadow: 0 0 30px #ff44ff, 0 0 80px #ff00aa, 0 0 120px #aa00ff;
+            filter: drop-shadow(0 0 30px #ff44ff88);
+        }
+
+        .rope-handle {
+            font-size: 50px;
+            color: #ffdd88;
+            text-shadow: 0 0 40px #ffaa44, 0 0 80px #ff8800, 0 0 150px #ff5500;
+            margin-left: 8px;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: inline-block;
+            filter: drop-shadow(0 0 30px #ffaa4488);
+            animation: handlePulse 2s infinite alternate;
+        }
+
+        @keyframes handlePulse {
+            0% { transform: scale(1) rotate(0deg); text-shadow: 0 0 40px #ffaa44, 0 0 80px #ff8800; }
+            100% { transform: scale(1.08) rotate(6deg); text-shadow: 0 0 60px #ffaa44, 0 0 120px #ff8800, 0 0 200px #ff4400; }
+        }
+
+        /* ===== حالة السحب ===== */
+        .rope-wrapper.pulling .rope-link {
+            animation: ropePullWave 0.6s ease;
+        }
+        .rope-wrapper.pulling .rope-link:nth-child(1) { animation-delay: 0s; }
+        .rope-wrapper.pulling .rope-link:nth-child(2) { animation-delay: 0.07s; }
+        .rope-wrapper.pulling .rope-link:nth-child(3) { animation-delay: 0.14s; }
+        .rope-wrapper.pulling .rope-link:nth-child(4) { animation-delay: 0.21s; }
+        .rope-wrapper.pulling .rope-link:nth-child(5) { animation-delay: 0.28s; }
+
+        @keyframes ropePullWave {
+            0% { transform: translateY(0) scale(1) rotate(0deg); }
+            30% { transform: translateY(-18px) scale(1.3) rotate(-12deg); color: #ff88ff; text-shadow: 0 0 60px #ff44ff, 0 0 120px #ff00aa; }
+            60% { transform: translateY(8px) scale(0.85) rotate(8deg); }
+            100% { transform: translateY(0) scale(1) rotate(0deg); }
+        }
+
+        .rope-wrapper.pulling .rope-link.gem {
+            animation: gemPull 0.6s ease;
+        }
+
+        @keyframes gemPull {
+            0% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.8) rotate(180deg) translateY(-20px); color: #ff66ff; text-shadow: 0 0 80px #ff44ff, 0 0 160px #ff00aa; }
+            100% { transform: scale(1) rotate(360deg); }
+        }
+
+        .rope-wrapper.pulling .rope-handle {
+            animation: handlePull 0.6s ease;
+        }
+
+        @keyframes handlePull {
+            0% { transform: translateX(0) scale(1) rotate(0deg); }
+            40% { transform: translateX(30px) scale(1.6) rotate(25deg); text-shadow: 0 0 80px #ffaa44, 0 0 160px #ff8800, 0 0 250px #ff4400; }
+            100% { transform: translateX(0) scale(1) rotate(0deg); }
+        }
+
+        /* ===== المصباح ===== */
+        .lamp-box {
+            margin-top: 4px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 18px;
+            background: rgba(8, 8, 40, 0.85);
+            padding: 14px 28px;
+            border-radius: 70px;
+            backdrop-filter: blur(8px);
+            border: 1px solid #ff44ff88;
+            box-shadow: 0 0 40px #ff00ff44, inset 0 0 30px #ff00ff22;
+            width: 100%;
+            max-width: 300px;
+            transition: all 0.5s;
+        }
+
+        .lamp-icon {
+            font-size: 52px;
+            color: #443322;
+            transition: all 0.6s ease;
+            filter: drop-shadow(0 0 8px #221100);
+        }
+
+        .lamp-icon.lit {
+            color: #ffff88;
+            filter: drop-shadow(0 0 50px #ffdd44) drop-shadow(0 0 100px #ff8800) drop-shadow(0 0 200px #ff4400) drop-shadow(0 0 300px #ff2200);
+            animation: lampNeon 0.7s infinite alternate;
+        }
+
+        @keyframes lampNeon {
+            0% { opacity: 0.9; transform: scale(1) rotate(-3deg); }
+            100% { opacity: 1; transform: scale(1.15) rotate(3deg); }
+        }
+
+        .lamp-status {
+            font-size: 19px;
+            font-weight: 700;
+            color: #aaccee;
+            text-shadow: 0 0 20px #00ddff, 0 0 50px #ff44ff;
+            background: #00000066;
+            padding: 8px 22px;
+            border-radius: 50px;
+            border: 1px solid #00ffff77;
+            letter-spacing: 1px;
+            transition: all 0.4s;
+        }
+
+        .lamp-status.on {
+            color: #ffffaa;
+            text-shadow: 0 0 40px #ffdd44, 0 0 80px #ff8800, 0 0 140px #ff4400;
+            border-color: #ffdd44aa;
+            background: #44220044;
+            box-shadow: 0 0 40px #ff880044;
+        }
+
+        /* ===== الزر الرئيسي - يظهر فقط بعد السحب ===== */
+        .btn-primary {
+            background: transparent;
+            border: 2px solid #ff66ff;
+            color: #f0f0ff;
+            padding: 18px 38px;
+            font-size: 28px;
+            font-weight: 800;
+            border-radius: 70px;
+            backdrop-filter: blur(4px);
+            background: rgba(20, 0, 40, 0.6);
+            box-shadow: 0 0 50px #ff44ff88, inset 0 0 30px #ff44ff55;
+            text-shadow: 0 0 25px #ff88ff, 0 0 60px #ff00ff;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            width: 100%;
+            max-width: 320px;
+            font-family: inherit;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            touch-action: manipulation;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: scale(0.8) translateY(20px);
+            pointer-events: none;
+        }
+
+        .btn-primary.show {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+            pointer-events: auto;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, #ff44ff33, transparent 70%);
+            animation: btnShimmer 4s infinite linear;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .btn-primary:hover::before,
+        .btn-primary:active::before {
+            opacity: 1;
+        }
+
+        @keyframes btnShimmer {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .btn-primary:active {
+            transform: scale(0.92);
+            background: #ff44ff55;
+            box-shadow: 0 0 100px #ff44ffdd, inset 0 0 60px #ff88ff;
+        }
+
+        .btn-primary i {
+            font-size: 32px;
+            color: #ffb3ff;
+            filter: drop-shadow(0 0 20px #ff66ff);
+        }
+
+        /* أزرار الصفحات المختلفة */
+        .btn-secondary {
+            border-color: #88ff88;
+            box-shadow: 0 0 50px #00ff88bb, inset 0 0 30px #88ff8877;
+            text-shadow: 0 0 25px #88ff88, 0 0 60px #00ff88;
+            background: rgba(0, 40, 20, 0.5);
+        }
+        .btn-secondary i {
+            color: #aaffaa;
+            filter: drop-shadow(0 0 20px #88ff88);
+        }
+
+        .btn-tertiary {
+            border-color: #ffaa44;
+            box-shadow: 0 0 60px #ffaa44bb, inset 0 0 35px #ffaa4477;
+            text-shadow: 0 0 25px #ffaa44, 0 0 70px #ff8800;
+            background: rgba(40, 20, 0, 0.5);
+        }
+        .btn-tertiary i {
+            color: #ffbb66;
+            filter: drop-shadow(0 0 25px #ffaa44);
+        }
+
+        /* ===== الصفحات ===== */
+        .page-container {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .hidden-page {
+            display: none !important;
+        }
+
+        .visible-page {
+            display: flex !important;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+            width: 100%;
+            animation: pageFade 0.6s ease;
+        }
+
+        @keyframes pageFade {
+            0% { opacity: 0; transform: scale(0.95) translateY(20px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        /* ===== الصفحة النهائية ===== */
+        .final-page .hearts-row {
+            font-size: 46px;
+            letter-spacing: 16px;
+            color: #ff66aa;
+            filter: drop-shadow(0 0 40px #ff3399) drop-shadow(0 0 100px #ff00aa);
+            animation: heartsFloat3D 2.5s infinite alternate ease-in-out;
+        }
+
+        @keyframes heartsFloat3D {
+            0% { transform: translateY(0) scale(1) rotate(-3deg); }
+            100% { transform: translateY(-18px) scale(1.12) rotate(3deg); }
+        }
+
+        .love-song-box {
+            background: #1a002add;
+            padding: 28px 20px;
+            border-radius: 100px 20px 100px 20px;
+            border: 2px solid #ff66ffbb;
+            box-shadow: 0 0 100px #ff44ff88, inset 0 0 50px #ff44ff33;
+            font-size: 34px;
+            font-weight: bold;
+            color: #ffffff;
+            text-shadow: 0 0 30px #ff66ff, 0 0 80px #ff00ff, 0 0 150px #aa00ff;
+            width: 100%;
+            backdrop-filter: blur(10px);
+            text-align: center;
+            line-height: 1.8;
+            animation: songGlow 2s infinite alternate;
+        }
+
+        @keyframes songGlow {
+            0% { box-shadow: 0 0 60px #ff44ff66, inset 0 0 30px #ff44ff33; }
+            100% { box-shadow: 0 0 120px #ff44ffaa, inset 0 0 60px #ff44ff66; }
+        }
+
+        .love-song-box i {
+            margin: 0 14px;
+            color: #ff88dd;
+            filter: drop-shadow(0 0 30px #ff66aa);
+        }
+
+        .emoji-big {
+            font-size: 80px;
+            filter: drop-shadow(0 0 50px #ffdd44);
+            animation: emoji3D 1.8s infinite alternate;
+        }
+
+        @keyframes emoji3D {
+            0% { transform: scale(0.9) rotate(-6deg) translateY(0); }
+            100% { transform: scale(1.3) rotate(6deg) translateY(-12px); }
+        }
+
+        /* ===== فلاش نيون ===== */
+        .neon-flash {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+            background: radial-gradient(circle at center, #ffffff44, #ff88ff55, #00ffff33);
+            opacity: 0;
+            transition: opacity 0.06s;
+        }
+        .neon-flash.active {
+            opacity: 1;
+            transition: opacity 0s;
+        }
+
+        /* ===== جسيمات نيون ===== */
+        .neon-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 998;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #ff88ff;
+            box-shadow: 0 0 20px #ff44ff, 0 0 60px #ff00aa;
+            animation: particleFly 3s infinite linear;
+            opacity: 0;
+        }
+
+        @keyframes particleFly {
+            0% { transform: translate(0, 0) scale(0); opacity: 0; }
+            20% { opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(1.5); opacity: 0; }
+        }
+
+        /* ===== مؤشر السحب ===== */
+        .pulling-indicator {
+            font-size: 14px;
+            color: #88ddff;
+            text-shadow: 0 0 20px #00ddff;
+            opacity: 0;
+            transition: opacity 0.3s;
+            margin-top: -6px;
+        }
+        .pulling-indicator.active {
+            opacity: 1;
+        }
+
+        /* ===== تحسينات ===== */
+        @media (max-width: 420px) {
+            .card { padding: 22px 14px 32px; border-radius: 60px; }
+            .btn-primary { font-size: 20px; padding: 14px 20px; }
+            .rope-link { font-size: 30px; }
+            .rope-link.gem { font-size: 36px; }
+            .rope-handle { font-size: 38px; }
+            .lamp-icon { font-size: 40px; }
+            .love-song-box { font-size: 26px; padding: 20px 14px; }
+            .hearts-row { font-size: 34px; }
+            .emoji-big { font-size: 56px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- فلاش نيون -->
+    <div class="neon-flash" id="neonFlash"></div>
+
+    <!-- جسيمات نيون -->
+    <div class="neon-particles" id="neonParticles"></div>
+
+    <div class="card" id="mainCard">
+        <!-- قلوب خلفية -->
+        <div class="floating-hearts" id="floatingHearts"></div>
+
+        <div class="content" id="appContent">
+
+            <!-- ===== الصفحة 0 ===== -->
+            <div id="page0" class="page-container visible-page">
+                <div class="rope-section">
+                    <div class="rope-container">
+                        <div class="rope-wrapper" id="ropeWrapper">
+                            <span class="rope-link"><i class="fas fa-link"></i></span>
+                            <span class="rope-link"><i class="fas fa-link"></i></span>
+                            <span class="rope-link gem"><i class="fas fa-gem"></i></span>
+                            <span class="rope-link"><i class="fas fa-link"></i></span>
+                            <span class="rope-link"><i class="fas fa-link"></i></span>
+                            <span class="rope-handle"><i class="fas fa-hand-peace"></i></span>
+                        </div>
+                    </div>
+                    <div class="pulling-indicator" id="pullIndicator">⚡ جاري السحب ⚡</div>
+
+                    <div class="lamp-box">
+                        <span class="lamp-icon" id="lampIcon"><i class="fas fa-lightbulb"></i></span>
+                        <span class="lamp-status" id="lampStatus">⏸ اسحب الحبل</span>
+                    </div>
+                </div>
+
+                <!-- الزر يظهر فقط بعد السحب -->
+                <button class="btn-primary" id="btnPage0">
+                    <i class="fas fa-hand-pointer"></i> اضغطي يابت
+                </button>
+                <div style="font-size: 34px; filter: drop-shadow(0 0 50px #ff88ff); opacity: 0.3;">✨🌟✨</div>
+            </div>
+
+            <!-- ===== الصفحة 1 ===== -->
+            <div id="page1" class="page-container hidden-page">
+                <div style="background: #0f002add; padding: 24px 20px; border-radius: 80px; border: 2px solid #88ff88bb; box-shadow: 0 0 80px #88ff8877; width: 100%; text-align: center;">
+                    <span style="font-size: 48px; color: #ccffcc; text-shadow: 0 0 50px #88ff88;">🌟</span>
+                    <span style="font-size: 42px; margin: 0 16px;">😄</span>
+                    <span style="font-size: 48px; color: #ccffcc; text-shadow: 0 0 50px #88ff88;">🌟</span>
+                </div>
+                <button class="btn-primary btn-secondary show" id="btnPage1">
+                    <i class="fas fa-laugh-squint"></i> يابت اضغطي
+                </button>
+                <div style="font-size: 60px; filter: drop-shadow(0 0 60px #aaffaa);">😂</div>
+            </div>
+
+            <!-- ===== الصفحة 2 ===== -->
+            <div id="page2" class="page-container hidden-page">
+                <div style="display: flex; gap: 28px; flex-wrap: wrap; justify-content: center;">
+                    <span style="font-size: 56px; filter: drop-shadow(0 0 50px #ffaa44);">😆</span>
+                    <span style="font-size: 56px; filter: drop-shadow(0 0 50px #ffaa44);">🤣</span>
+                    <span style="font-size: 56px; filter: drop-shadow(0 0 50px #ffaa44);">😝</span>
+                </div>
+                <button class="btn-primary btn-tertiary show" id="btnPage2">
+                    <i class="fas fa-smile-wink"></i> اضغطي اجمد هانت
+                </button>
+                <div style="font-size: 56px; filter: drop-shadow(0 0 60px #ffaa44);">😎✨</div>
+            </div>
+
+            <!-- ===== الصفحة النهائية (3) ===== -->
+            <div id="page3" class="page-container hidden-page final-page">
+                <div class="hearts-row">
+                    <i class="fas fa-heart"></i><i class="fas fa-heart"></i><i class="fas fa-heart"></i>
+                    <i class="fas fa-heart"></i><i class="fas fa-heart"></i><i class="fas fa-heart"></i>
+                </div>
+                <div class="love-song-box">
+                    <i class="fas fa-music"></i> بحبك <i class="fas fa-music"></i><br />
+                    <span style="font-size: 36px; display: inline-block; margin-top: 8px;">🎶 💖 🎶</span>
+                </div>
+                <div style="display: flex; gap: 26px; flex-wrap: wrap; justify-content: center; font-size: 56px; filter: drop-shadow(0 0 60px #ff66aa);">
+                    <i class="fas fa-heart" style="color: #ff4499;"></i>
+                    <i class="fas fa-heart" style="color: #ff66bb;"></i>
+                    <i class="fas fa-heart" style="color: #ff88dd;"></i>
+                    <i class="fas fa-heart" style="color: #ff44aa;"></i>
+                    <i class="fas fa-heart" style="color: #ff66cc;"></i>
+                </div>
+                <div style="font-size: 72px; letter-spacing: 28px; filter: drop-shadow(0 0 80px #ff66aa);">
+                    💕💗💖
+                </div>
+                <div class="emoji-big">🥰</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            'use strict';
+
+            // === عناصر ===
+            const page0 = document.getElementById('page0');
+            const page1 = document.getElementById('page1');
+            const page2 = document.getElementById('page2');
+            const page3 = document.getElementById('page3');
+
+            const ropeWrapper = document.getElementById('ropeWrapper');
+            const lampIcon = document.getElementById('lampIcon');
+            const lampStatus = document.getElementById('lampStatus');
+            const pullIndicator = document.getElementById('pullIndicator');
+
+            // الزر الرئيسي في الصفحة 0
+            const btnPage0 = document.getElementById('btnPage0');
+            const btnPage1 = document.getElementById('btnPage1');
+            const btnPage2 = document.getElementById('btnPage2');
+
+            const neonFlash = document.getElementById('neonFlash');
+
+            let lampOn = false;
+            let isPulling = false;
+            let ropePulled = false; // هل تم سحب الحبل؟
+
+            // === جسيمات نيون ===
+            function createParticles() {
+                const container = document.getElementById('neonParticles');
+                if (!container) return;
+                const colors = ['#ff88ff', '#88ffff', '#ffaa44', '#ff66aa', '#88ff88'];
+                for (let i = 0; i < 25; i++) {
+                    const p = document.createElement('div');
+                    p.className = 'particle';
+                    const size = 4 + Math.random() * 8;
+                    p.style.width = size + 'px';
+                    p.style.height = size + 'px';
+                    p.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    p.style.boxShadow = `0 0 ${size * 4}px ${p.style.background}, 0 0 ${size * 8}px ${p.style.background}`;
+                    p.style.left = Math.random() * 100 + '%';
+                    p.style.top = Math.random() * 100 + '%';
+                    p.style.setProperty('--tx', (Math.random() - 0.5) * 400 + 'px');
+                    p.style.setProperty('--ty', (Math.random() - 0.5) * 400 + 'px');
+                    p.style.animationDuration = (2 + Math.random() * 4) + 's';
+                    p.style.animationDelay = (Math.random() * 5) + 's';
+                    container.appendChild(p);
+                }
+            }
+            createParticles();
+
+            // === فلاش نيون ===
+            function flashNeon(intensity = 1) {
+                neonFlash.style.opacity = 0.6 * intensity;
+                neonFlash.classList.add('active');
+                setTimeout(() => {
+                    neonFlash.classList.remove('active');
+                    neonFlash.style.opacity = 0;
+                }, 150);
+            }
+
+            // === تشغيل/إطفاء المصباح ===
+            function toggleLamp() {
+                lampOn = !lampOn;
+                if (lampOn) {
+                    lampIcon.classList.add('lit');
+                    lampStatus.innerText = '💡 مشتعل !';
+                    lampStatus.classList.add('on');
+                    flashNeon(1.2);
+                } else {
+                    lampIcon.classList.remove('lit');
+                    lampStatus.innerText = '⏸ اسحب الحبل';
+                    lampStatus.classList.remove('on');
+                }
+            }
+
+            // === إظهار الزر ===
+            function showButton() {
+                btnPage0.classList.add('show');
+                // تأثير نيون إضافي
+                flashNeon(0.8);
+            }
+
+            // === سحب الحبل ===
+            function pullRope() {
+                if (isPulling) return;
+                isPulling = true;
+
+                ropeWrapper.classList.add('pulling');
+                pullIndicator.classList.add('active');
+
+                // تشغيل المصباح
+                setTimeout(() => {
+                    toggleLamp();
+                }, 100);
+
+                // فلاش إضافي
+                setTimeout(() => flashNeon(0.8), 200);
+
+                // بعد السحب، نظهر الزر (إذا لم يظهر من قبل)
+                if (!ropePulled) {
+                    ropePulled = true;
+                    setTimeout(() => {
+                        showButton();
+                    }, 500);
+                }
+
+                // إرجاع الحبل
+                setTimeout(() => {
+                    ropeWrapper.classList.remove('pulling');
+                    pullIndicator.classList.remove('active');
+                    isPulling = false;
+                }, 700);
+            }
+
+            // === عرض الصفحات ===
+            function showPage(pageId) {
+                [page0, page1, page2, page3].forEach(p => {
+                    p.classList.remove('visible-page');
+                    p.classList.add('hidden-page');
+                });
+                const target = document.getElementById(pageId);
+                if (target) {
+                    target.classList.remove('hidden-page');
+                    target.classList.add('visible-page');
+                }
+                // إطفاء المصباح وإعادة تعيين حالة الزر
+                lampOn = false;
+                lampIcon.classList.remove('lit');
+                lampStatus.innerText = '⏸ اسحب الحبل';
+                lampStatus.classList.remove('on');
+                ropeWrapper.classList.remove('pulling');
+                pullIndicator.classList.remove('active');
+                isPulling = false;
+                
+                // إذا رجعنا للصفحة 0، نخفي الزر ونعيد تعيين المتغير
+                if (pageId === 'page0') {
+                    ropePulled = false;
+                    btnPage0.classList.remove('show');
+                }
+            }
+
+            // === ربط الأحداث ===
+            ropeWrapper.addEventListener('click', function(e) {
+                e.preventDefault();
+                pullRope();
+            });
+
+            ropeWrapper.addEventListener('touchstart', function(e) {
+                e.preventDefault();
+                pullRope();
+            }, { passive: false });
+
+            // === أزرار التنقل ===
+            btnPage0.addEventListener('click', function(e) {
+                e.preventDefault();
+                // نتأكد أن المصباح مضيء
+                if (!lampOn) {
+                    lampOn = true;
+                    lampIcon.classList.add('lit');
+                    lampStatus.innerText = '💡 مشتعل !';
+                    lampStatus.classList.add('on');
+                    flashNeon(1);
+                }
+                showPage('page1');
+            });
+
+            btnPage1.addEventListener('click', function(e) {
+                e.preventDefault();
+                showPage('page2');
+                flashNeon(0.6);
+            });
+
+            btnPage2.addEventListener('click', function(e) {
+                e.preventDefault();
+                showPage('page3');
+                // احتفال نيوني
+                setTimeout(() => flashNeon(1.5), 200);
+                setTimeout(() => flashNeon(1.2), 500);
+                setTimeout(() => flashNeon(1.8), 800);
+            });
+
+            // === قلوب خلفية ===
+            function createHearts() {
+                const container = document.getElementById('floatingHearts');
+                if (!container) return;
+                const icons = ['fa-heart', 'fa-heart', 'fa-heart', 'fa-heart'];
+                for (let i = 0; i < 28; i++) {
+                    const heart = document.createElement('i');
+                    heart.className = `fas ${icons[i % icons.length]}`;
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.top = Math.random() * 100 + '%';
+                    heart.style.fontSize = (12 + Math.random() * 30) + 'px';
+                    heart.style.animationDuration = (12 + Math.random() * 20) + 's';
+                    heart.style.animationDelay = (Math.random() * 16) + 's';
+                    heart.style.opacity = 0.08 + Math.random() * 0.25;
+                    container.appendChild(heart);
+                }
+            }
+            createHearts();
+
+            // === بداية ===
+            showPage('page0');
+
+            // منع النقر المزدوج
+            document.querySelectorAll('.btn-primary, .rope-wrapper').forEach(el => {
+                el.addEventListener('contextmenu', e => e.preventDefault());
+            });
+
+            console.log('⚡ الحبل السحري - الزر يظهر فقط بعد السحب ⚡');
+        })();
+    </script>
+</body>
+</html>
